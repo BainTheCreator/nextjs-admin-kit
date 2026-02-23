@@ -1,0 +1,22 @@
+import { cn } from "@/shared/utils";
+import { AdminButtonProps } from "../types/admin-button.props";
+
+/**
+ * RU: Текстовая кнопка-ссылка (подчёркнутый текст). Для вторичных действий в формах.
+ * EN: Inline text-style button (underlined) for secondary form actions.
+ */
+export const AdminInlineButton = ({
+    children,
+    className,
+    type = 'button',
+    ...props
+}: AdminButtonProps) => {
+    return (
+        <button 
+            className={cn("text-white/60 underline underline-offset-3 cursor-pointer transition duration-300 ease-in-out hover:text-white text-[12px]", className)}
+            {...props}
+        >
+            {children}
+        </button>
+    )
+}

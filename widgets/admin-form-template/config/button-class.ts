@@ -1,0 +1,1 @@
+export const BUTTON_CLASS = "min-w-[150px] rounded-full"
