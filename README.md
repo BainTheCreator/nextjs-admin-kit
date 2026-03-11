@@ -46,6 +46,50 @@ The following AI tools were used during development and documentation:
 - `layout-auth-admin.tsx` — sample layout for admin auth pages
 - `orval.config.ts` — OpenAPI client + React Query hooks generator config
 - formatting/hook configs: `.prettierrc`, `.prettierignore`, `.husky/*`, `.lintstagedrc.json`, `commitlint.config.js`, `.depcheckrc.json`
+- **Slice generator (CLI)**: `plopfile.mjs` + `npm run g` — generate FSD slices and update parent index files (see [Slice generator](#slice-generator-cli)).
+
+## Slice generator (CLI)
+
+The template includes a **Plop**-based CLI to generate FSD-style slices (components with optional types, api hooks, config, and styles) and to update parent `index.ts` files up to the layer root.
+
+### Setup
+
+From the template directory (or after copying the template into your project):
+
+```bash
+npm install
+```
+
+### Usage
+
+```bash
+npm run g
+```
+
+Or directly:
+
+```bash
+npx plop slice
+```
+
+You will be prompted for:
+
+- **Layer**: `features`, `entities`, `widgets`, or `shared/ui`
+- **Path**: Optional subpath inside the layer (e.g. `admin` or `admin/panel`). Use `/` for nested folders.
+- **Name**: Slice/component name (e.g. `user-card`)
+- **Segments**: `ui` (default), `types`, `api`, `config`, `styles` (optional, off by default for Tailwind-first setups)
+
+Generated structure (example for layer `widgets`, path `admin`, name `user-card`):
+
+- `widgets/admin/user-card/index.ts` — public API (re-exports only the UI component)
+- `widgets/admin/user-card/ui/user-card.tsx` — main React component (`"use client"`)
+- Optional: `types/user-card.props.ts` + `types/index.ts`, `api/use-user-card.ts`, `config/index.ts`, `styles/user-card.module.css`
+
+All new files use **4 spaces** for indentation. Parent folders get their `index.ts` updated so the new slice is exported from the layer root (e.g. `widgets/index.ts` → `export * from './admin';`, `widgets/admin/index.ts` → `export * from './user-card';`).
+
+If your Next.js app uses a `src/` directory, set `BASE_DIR = 'src'` at the top of `plopfile.mjs`.
+
+---
 
 ## Integration
 

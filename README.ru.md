@@ -46,6 +46,50 @@ English version: [README.md](./README.md)
 - `layout-auth-admin.tsx` — вариант layout для страниц авторизации админки
 - `orval.config.ts` — конфиг генерации API-клиента и React Query хуков из OpenAPI
 - конфиги форматирования/хуков: `.prettierrc`, `.prettierignore`, `.husky/*`, `.lintstagedrc.json`, `commitlint.config.js`, `.depcheckrc.json`
+- **Генератор слайсов (CLI)**: `plopfile.mjs` и `npm run g` — генерация FSD-слайсов и обновление родительских index (см. [Генератор слайсов](#генератор-слайсов-cli)).
+
+## Генератор слайсов (CLI)
+
+В шаблоне есть CLI на **Plop** для генерации FSD-слайсов (компонент + опционально types, api-хуки, config, styles) и автоматического обновления родительских `index.ts` до корня слоя.
+
+### Установка
+
+Из папки шаблона (или после копирования шаблона в проект):
+
+```bash
+npm install
+```
+
+### Запуск
+
+```bash
+npm run g
+```
+
+Или напрямую:
+
+```bash
+npx plop slice
+```
+
+В интерактивном режиме задаётся:
+
+- **Слой**: `features`, `entities`, `widgets` или `shared/ui`
+- **Путь**: необязательный подпуть внутри слоя (например `admin` или `admin/panel`). Вложенность через `/`.
+- **Название**: имя слайса/компонента (например `user-card`)
+- **Сегменты**: `ui` (по умолчанию), `types`, `api`, `config`, `styles` (по умолчанию выключено, удобно при Tailwind)
+
+Пример структуры (слой `widgets`, путь `admin`, имя `user-card`):
+
+- `widgets/admin/user-card/index.ts` — публичный API (реэкспорт только UI-компонента)
+- `widgets/admin/user-card/ui/user-card.tsx` — основной React-компонент (`"use client"`)
+- По желанию: `types/user-card.props.ts` и `types/index.ts`, `api/use-user-card.ts`, `config/index.ts`, `styles/user-card.module.css`
+
+Во всех файлах используется отступ **4 пробела**. Родительские папки получают обновлённые `index.ts` (например `widgets/index.ts` → `export * from './admin';`, `widgets/admin/index.ts` → `export * from './user-card';`).
+
+Если в Next.js-проекте используется папка `src/`, в начале `plopfile.mjs` задайте `BASE_DIR = 'src'`.
+
+---
 
 ## Как подключить в проект
 
